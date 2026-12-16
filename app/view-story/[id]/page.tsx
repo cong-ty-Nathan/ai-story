@@ -1,6 +1,6 @@
 'use client';
 
-import React, { use, useEffect, useState } from 'react';
+import React, { Suspense, use, useEffect, useState } from 'react';
 import { db } from '@/config/db';
 import { StoryData } from '@/config/schema';
 import { eq } from 'drizzle-orm';
@@ -13,7 +13,7 @@ type ViewStoryProps = {
     params: Promise<{ id: string }>;
 };
 
-const ViewStory = ({ params }: ViewStoryProps) => {
+const ViewStoryContent = ({ params }: ViewStoryProps) => {
     const { id } = use(params);
     const [story, setStory] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -45,10 +45,12 @@ const ViewStory = ({ params }: ViewStoryProps) => {
         return <div className="p-10 text-center">Không tìm thấy truyện.</div>;
     }
 
+    const output = JSON.parse(story.output);
+
     return (
         <div className="p-10 md:px-20 lg:px-40">
             <h2 className="font-bold text-4xl text-center p-10 bg-primary text-white">
-                {JSON.parse(story.output).book_title ?? ''}
+                {output.book_title ?? ''}
             </h2>
             {/* @ts-ignore */}
             <HTMLFlipBook showCover={true} className="mt-10" width={500} height={500}>
@@ -57,9 +59,9 @@ const ViewStory = ({ params }: ViewStoryProps) => {
 
                 </div>
                 {
-                    [...Array(JSON.parse(story.output).chapters.length)].map((item, index) => (
+                    [...Array(output.chapters.length)].map((item, index) => (
                         <div key={index} className="bg-white p-10 border">
-                            <StoryPages storyChapter={JSON.parse(story.output).chapters[index]} />
+                            <StoryPages storyChapter={output.chapters[index]} />
                         </div>
                     ))
                 }
@@ -71,5 +73,11 @@ const ViewStory = ({ params }: ViewStoryProps) => {
         </div>
     );
 };
+
+const ViewStory = ({ params }: ViewStoryProps) => (
+    <Suspense fallback={<div className="p-10 text-center">Đang tải truyện...</div>}>
+        <ViewStoryContent params={params} />
+    </Suspense>
+);
 
 export default ViewStory;

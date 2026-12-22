@@ -37,7 +37,7 @@ export default function StoryBookClient({ story }) {
 
             <div className="ralative">
 
-                <HTMLFlipBook ref={bookRef} useMouseEvents={false} showCover={true} className="mt-10 mx-auto" width={500}>
+                <HTMLFlipBook ref={bookRef} useMouseEvents={false} showCover={true} className="mt-10 mx-auto" width={500} height={500} size='fixed'>
                     <div>
                         <BookCoverPage imageUrl={story.coverImage} />
                     </div>

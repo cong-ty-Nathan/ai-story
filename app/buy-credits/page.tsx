@@ -74,17 +74,18 @@ const BuyCredits = () => {
                         onApprove={() => onPaymentSuccess()}
                         onCancel={() => notifyErr('Payment Cancel!')}
                         createOrder={(data, actions) => {
+                            const price = Options[selectedOption - 1]?.price ?? 0;
                             return actions.order.create({
+                                intent: "CAPTURE", // Thêm nếu bản PayPal SDK mới yêu cầu
                                 purchase_units: [
                                     {
-                                        //@ts-ignore
                                         amount: {
-                                            value: Number(Options[selectedOption - 1].price.toFixed(2)),
-                                            currency_code: 'USD'
-                                        }
-                                    }
-                                ]
-                            })
+                                            value: price.toFixed(2),
+                                            currency_code: "USD",
+                                        },
+                                    },
+                                ],
+                            });
                         }}
                     />
                 </div>

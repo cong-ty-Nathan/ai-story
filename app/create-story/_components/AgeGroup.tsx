@@ -20,6 +20,16 @@ const AgeGroup = ({ userSelection }: { userSelection: any }) => {
             label: "5 - 8 Years",
             imageUrl: "/58Years.png",
             isFree: true
+        },
+        {
+            label: "13 - 18 Years",
+            imageUrl: "/58Years.png",
+            isFree: true
+        },
+        {
+            label: "20 - 40 Years",
+            imageUrl: "/58Years.png",
+            isFree: true
         }
     ]
 

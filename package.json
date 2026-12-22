@@ -17,6 +17,7 @@
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@neondatabase/serverless": "^1.2.2",
+    "@paypal/react-paypal-js": "^11.0.0",
     "@shadcn/react": "^0.3.1",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",

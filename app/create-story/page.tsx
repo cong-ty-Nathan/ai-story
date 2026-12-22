@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import CreateStoryInput from './_components/CreateStoryInput'
 import StoryType from './_components/StoryType'
 import AgeGroup from './_components/AgeGroup'
@@ -9,12 +9,14 @@ import { ai } from '@/config/GeiminiAI'
 import { model, config } from '@/config/GeiminiAI'
 import { v4 as uuidv4 } from 'uuid';
 import { db } from '@/config/db'
-import { StoryData } from '@/config/schema'
+import { StoryData, Users } from '@/config/schema'
 import CustomLoader from '@/components/custom/CustomLoader'
 import axios from 'axios';
 import { useUser } from '@clerk/nextjs'
 import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
+import { UserDetailContext } from '../_context/USerDetailContext'
+import { eq } from 'drizzle-orm'
 
 export interface fieldData {
     fieldName: string,
@@ -31,6 +33,7 @@ const CREATE_STORY_PROMPT = process.env.NEXT_PUBLIC_CREATE_STORY_PROMPT;
 const CreateStory = (data: fieldData) => {
     const notify = (msg: string) => toast(msg);
     const notifyErr = (msg: string) => toast.error(msg);
+    const { userDetail, setUserDetail } = useContext(UserDetailContext);
 
     const [formData, setFormData] = useState<formDataType>();
     const [loading, setLoading] = useState<boolean>(false);
@@ -45,6 +48,10 @@ const CreateStory = (data: fieldData) => {
     }
 
     const generateStory = async () => {
+        if(userDetail.credit <= 0) {
+            notifyErr("You don't have enought credit!");
+            return;
+        }
         setLoading(true);
         const FINAL_PROMPT = CREATE_STORY_PROMPT?.replace('{ageGroup}', formData?.agegroup ?? "")
             ?.replace('{storyType}', formData?.storytype ?? "")
@@ -90,6 +97,7 @@ const CreateStory = (data: fieldData) => {
             const resp = await saveInDb(JSON.stringify(fullText), downloadedImage);
             console.log(resp);
             notify("Story Generated Successfully!");
+            await updateUserCredit();
             //@ts-ignore
             router.replace('/view-story/' + resp[0]?.storyId);
             setLoading(false);
@@ -127,6 +135,13 @@ const CreateStory = (data: fieldData) => {
 
     }
 
+    //updated user credit
+    const updateUserCredit = async () => {
+        const result = await db.update(Users).set({
+            credit: Number(userDetail.credit - 1)
+        }).where(eq(Users.userEmail, user?.primaryEmailAddress?.emailAddress ?? "")).returning({ id: Users.id });
+    }
+
     return (
         <div className="p-10 md:px-20 lg:px-40">
             <h2 className="font-extrabold text-[70px] text-primary text-center">CREATE YOUR STORY</h2>
@@ -142,8 +157,8 @@ const CreateStory = (data: fieldData) => {
                 {/* Image Style */}
                 <ImageStyle userSelection={onHandleUserSelection} />
             </div>
-            <div className="flex justify-end mt-10">
-                <Button disabled={loading} onClick={() => generateStory()} variant={'default'} className="p-10 text-2xl">Generate Story</Button>
+            <div className="flex justify-end mt-10 flex-col items-end">
+                <Button disabled={loading} onClick={() => generateStory()} variant={'default'} className="p-10 text-2xl">Generate Story <span>1 Credit will be use</span></Button>
             </div>
             <CustomLoader isLoading={loading} />
         </div>

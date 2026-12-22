@@ -5,7 +5,7 @@ import { useUser } from '@clerk/nextjs'
 import { eq } from 'drizzle-orm'
 import React, { useEffect, useState } from 'react'
 import StoryItemCard from './StoryItemCard'
-type StoryItemType = {
+export type StoryItemType = {
     id: number,
     storyType: string,
     ageGroup: string,

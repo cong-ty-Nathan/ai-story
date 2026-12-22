@@ -1,4 +1,4 @@
-import { json, serial, text, varchar } from "drizzle-orm/pg-core/index";
+import { integer, json, serial, text, varchar } from "drizzle-orm/pg-core/index";
 import { pgTable } from "drizzle-orm/pg-core/table";
 
 export const StoryData = pgTable('storyData', {
@@ -10,7 +10,15 @@ export const StoryData = pgTable('storyData', {
     imageStyle: varchar('imageStyle'),
     output: json('output'),
     coverImage: varchar('coverImage'),
-    userEmail:varchar('userEmail'),
-    userName:varchar('userName'),
-    userImage:varchar('userImage')
+    userEmail: varchar('userEmail'),
+    userName: varchar('userName'),
+    userImage: varchar('userImage')
+})
+
+export const Users = pgTable('users', {
+    id: serial('id').primaryKey(),
+    userName: varchar('userName'),
+    userEmail: varchar('userEmail'),
+    userImage: varchar('userImage'),
+    credit: integer('credit').default(3)
 })

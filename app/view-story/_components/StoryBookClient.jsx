@@ -34,38 +34,38 @@ export default function StoryBookClient({ story }) {
                 {output?.book_title ?? ''}
             </h2>
 
-            
-                <div className="ralative">
 
-                    <HTMLFlipBook ref={bookRef} useMouseEvents={false} showCover={true} className="mt-10 mx-auto" width={500} height={500}>
-                        <div>
-                            <BookCoverPage imageUrl={story.coverImage} />
+            <div className="ralative">
+
+                <HTMLFlipBook ref={bookRef} useMouseEvents={false} showCover={true} className="mt-10 mx-auto" width={500}>
+                    <div>
+                        <BookCoverPage imageUrl={story.coverImage} />
+                    </div>
+
+                    {chapters.map((chapter, index) => (
+                        <div key={index} className="bg-white p-10 border">
+                            <StoryPages storyChapter={chapter} />
                         </div>
+                    ))}
 
-                        {chapters.map((chapter, index) => (
-                            <div key={index} className="bg-white p-10 border">
-                                <StoryPages storyChapter={chapter} />
-                            </div>
-                        ))}
-
-                        <div>
-                            <LastPage />
-                        </div>
-                    </HTMLFlipBook>
-                    {count !== 0 && <div className="absolute left-20 top-[500px]" onClick={() => {
-                        bookRef.current.pageFlip().flipPrev();
-                        setCount(count - 1)
-                    }}>
-                        <FaArrowCircleLeft className='text-[40px] text-primary cursor-pointer' />
-                    </div>}
-                    {count != (chapters.length - 1) && <div className="absolute right-20 top-[500px]" onClick={() => {
-                        bookRef.current.pageFlip().flipNext();
-                        setCount(count + 1)
-                    }}>
-                        <FaArrowCircleRight className='text-[40px] text-primary cursor-pointer' />
-                    </div>}
-                </div>
-                {/* @ts-ignore */}
+                    <div>
+                        <LastPage />
+                    </div>
+                </HTMLFlipBook>
+                {count !== 0 && <div className="absolute left-20 top-[500px]" onClick={() => {
+                    bookRef.current.pageFlip().flipPrev();
+                    setCount(count - 1)
+                }}>
+                    <FaArrowCircleLeft className='text-[40px] text-primary cursor-pointer' />
+                </div>}
+                {count != (chapters.length - 1) && <div className="absolute right-20 top-[500px]" onClick={() => {
+                    bookRef.current.pageFlip().flipNext();
+                    setCount(count + 1)
+                }}>
+                    <FaArrowCircleRight className='text-[40px] text-primary cursor-pointer' />
+                </div>}
+            </div>
+            {/* @ts-ignore */}
 
         </div>
     );

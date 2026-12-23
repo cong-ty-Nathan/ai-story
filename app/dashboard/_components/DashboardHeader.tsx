@@ -16,7 +16,7 @@ const DashboardHeader = () => {
         <Gem />
         <span className='text-2xl'>{userDetail?.credit} Credit left</span>
         <Link href={'/buy-credits'}>
-          <Button className='bg-blue-400 hover:bg-blue-600'>Buy More Credit</Button>
+          <Button className='bg-secondary text-secondary-foreground hover:bg-secondary/80'>Buy More Credit</Button>
         </Link>
       </div>
     </div>

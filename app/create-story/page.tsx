@@ -143,9 +143,9 @@ const CreateStory = (data: fieldData) => {
     }
 
     return (
-        <div className="p-10 md:px-20 lg:px-40">
-            <h2 className="font-extrabold text-[70px] text-primary text-center">CREATE YOUR STORY</h2>
-            <p className='text-2xl text-center text-primary'>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officia quo non neque consectetur earum voluptatem hic cum veritatis in sapiente sint quasi, libero at ipsum.</p>
+        <div className="px-4 py-8 sm:px-8 lg:px-20">
+            <h2 className="text-center text-4xl font-extrabold tracking-tight text-primary sm:text-5xl lg:text-6xl">CREATE YOUR STORY</h2>
+            <p className='mx-auto max-w-3xl text-center text-lg leading-relaxed text-muted-foreground sm:text-xl'>Turn a simple idea into a personalized story with beautiful illustrations, made for your young reader.</p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-14">
                 {/* Create Story input */}

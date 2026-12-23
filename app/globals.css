@@ -50,38 +50,38 @@
 }
 
 :root {
-  --background: #cad3ff;
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #fbf8f6;
+  --foreground: #39343d;
+  --card: #fffefd;
+  --card-foreground: #39343d;
+  --popover: #fffefd;
+  --popover-foreground: #39343d;
+  --primary: #927b98;
+  --primary-foreground: #ffffff;
+  --secondary: #f3e7ea;
+  --secondary-foreground: #58464f;
+  --muted: #f1edf3;
+  --muted-foreground: #756d79;
+  --accent: #e8f0e9;
+  --accent-foreground: #46574a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: #e8dfe5;
+  --input: #e8dfe5;
+  --ring: #b79cb9;
+  --chart-1: #b99dbd;
+  --chart-2: #d7aaa9;
+  --chart-3: #a9c2ad;
+  --chart-4: #e4c99d;
+  --chart-5: #a9b8d5;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: #fffefd;
+  --sidebar-foreground: #39343d;
+  --sidebar-primary: #927b98;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1edf3;
+  --sidebar-accent-foreground: #58464f;
+  --sidebar-border: #e8dfe5;
+  --sidebar-ring: #b79cb9;
 }
 
 .dark {
@@ -129,5 +129,6 @@
 
   html {
     @apply font-sans;
+    background: var(--background);
   }
 }
